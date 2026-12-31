@@ -1,5 +1,7 @@
 # RegistryCheck
 
+Live demo: https://checker-pied-eight.vercel.app
+
 Open dist/index.html directly, or serve dist on any static host. No install or build required.
 Run node test.js from the repository root using Node 22.
 
