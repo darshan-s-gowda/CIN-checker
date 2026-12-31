@@ -19,7 +19,3 @@ year is independent of state formation. Reference coverage is incomplete.
 - [MCA LLP examples](https://www.mca.gov.in/Ministry/pdf/List%20of%20LLPs-2009.pdf)
 - [ASI manual, section 3.3.3](https://des.delhi.gov.in/sites/default/files/DES/generic_multiple_files/asi_instruction_manual_1.pdf)
 - [DPIIT foreign subsidiaries](https://www.dpiit.gov.in/static/uploads/2025/07/0d6159174c83f9e2800ad84cb30e4918.pdf)
-
-## Submission
-
-Place original unedited Markdown exports in ai-chats before submitting.
