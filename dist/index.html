@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIN &amp; LLPIN Checker | RegistryCheck</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><strong><svg width="32" height="36" viewBox="0 0 32 36"><path fill="#0c897b" d="M1 2h21l9 9v23H1z"/><path fill="#82e5c3" d="M22 2v9h9"/><path d="m8 19 6 6 10-12" fill="none" stroke="white" stroke-width="3"/></svg>Registry<span>Check</span></strong>
+<button id="help">ⓘ &nbsp; Format guide</button></nav></header>
+<main>
+<section class="intro"><div><small>INDIA &nbsp; / &nbsp; CORPORATE IDENTIFIERS</small>
+<h1>CIN &amp; LLPIN Checker</h1>
+<p>Check formats and decode company details in bulk.</p></div>
+<svg aria-hidden="true" width="244" height="154" viewBox="0 0 244 154">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.3" fill="#97c8bf"/></pattern></defs>
+<rect y="14" width="244" height="130" fill="url(#dots)"/>
+<g stroke="#164555" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="56" y="27" width="92" height="110" rx="9" transform="rotate(-13 102 82)" fill="#73d5ba"/>
+<g transform="rotate(7 136 74)"><path d="M92 15h65l23 23v90q0 7-7 7H92q-7 0-7-7V22q0-7 7-7Z" fill="white"/><path d="M157 15v23h23" fill="#b3f0df"/>
+<path d="M103 40h28M103 56h55M103 69h44M103 82h21M103 95h19" stroke-width="4"/></g>
+<path d="m183 110 27 26" stroke-width="14"/><circle cx="163" cy="92" r="35" fill="#128979"/><circle cx="163" cy="92" r="28" fill="#e1fbf3"/><path d="m150 92 9 9 17-19" stroke="#078576" stroke-width="6"/>
+<path d="M28 40v14m-7-7h14m171-22v16m-8-8h16"/></g></svg></section>
+<section class="panel">
+<div class="bar"><label for="input">Enter identifiers</label><button id="sample">Try sample data</button></div>
+<div class="editor"><pre aria-hidden="true" id="lines">1
+2
+3</pre><textarea id="input" wrap="off" spellcheck="false" autocapitalize="characters" aria-describedby="hint" placeholder="L17110MH1973PLC019786&#10;AAA-1234&#10;U72200TZ2008PTC014173"></textarea></div>
+<div class="bar meta"><span id="hint">One CIN or LLPIN per line</span><span id="count">0 identifiers</span></div>
+<div class="bar actions"><span>🔒︎ &nbsp; Processed on this device</span><button id="clear">Clear</button><button class="primary" id="check">Check identifiers &nbsp; →</button></div>
+<div role="alert" id="error"></div></section>
+<section id="results" tabindex="-1">
+<div class="bar"><h2>Results</h2><button id="csv" hidden>↓ Export CSV</button></div>
+<div id="filters"></div><div id="list"></div><div id="pager"></div>
+</section>
+<footer>Checks format and encoded details only. Confirm registration and current status with the <a href="https://www.mca.gov.in/">Ministry of Corporate Affairs</a>.</footer>
+</main>
+<dialog><form method="dialog"><button aria-label="Close">✕</button></form><h2>Format guide</h2>
+<h3>Company · 21 characters</h3><code>L 17110 MH 1973 PLC 019786</code>
+<p>Read from left to right. L means listed, U means unlisted. Next come the industry code, state or jurisdiction, incorporation year, company type and registration number.</p>
+<h3>LLP · 8 characters</h3><code>AAA-1234</code><p>Three letters, a hyphen and four digits. State and year are not encoded. Company listing status does not apply.</p>
+<p>Unknown or provisional codes need review. Blank lines are skipped and duplicates keep their original line numbers.</p></dialog>
+<script src="checker.js"></script><script src="app.js"></script></html>
