@@ -41,6 +41,9 @@ b{font-size:13px;padding:5px 10px;border-radius:7px;background:#dcf6ea;color:#09
 dl{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr 2fr;gap:12px;margin-bottom:0}
 dd{margin:0;font-weight:600}
 article p,#error{margin-top:10px;font-size:14px}
+.row-meta{font-size:13px;color:#69808a}
+.msg-error{color:#a82c2c;background:#fff5f5;border-left:3px solid #d14343;padding:6px 10px;border-radius:4px}
+.msg-warning{color:#805300;background:#fffbeb;border-left:3px solid #d99b26;padding:6px 10px;border-radius:4px}
 #error{color:#a82c2c}
 #error:empty{display:none}
 footer{text-align:center;padding:25px 0 40px}

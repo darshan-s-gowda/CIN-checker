@@ -1,11 +1,15 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Validate and decode Indian Corporate Identity Numbers (CIN) and LLPINs in bulk.">
 <title>CIN &amp; LLPIN Checker | RegistryCheck</title>
 <link rel="stylesheet" href="style.css">
+</head>
+<body>
 <header><nav><strong><svg width="32" height="36" viewBox="0 0 32 36"><path fill="#0c897b" d="M1 2h21l9 9v23H1z"/><path fill="#82e5c3" d="M22 2v9h9"/><path d="m8 19 6 6 10-12" fill="none" stroke="white" stroke-width="3"/></svg>Registry<span>Check</span></strong>
-<button id="help">ⓘ &nbsp; Format guide</button></nav></header>
+<button type="button" id="help">ⓘ &nbsp; Format guide</button></nav></header>
 <main>
 <section class="intro"><div><small>INDIA &nbsp; / &nbsp; CORPORATE IDENTIFIERS</small>
 <h1>CIN &amp; LLPIN Checker</h1>
@@ -20,15 +24,15 @@
 <path d="m183 110 27 26" stroke-width="14"/><circle cx="163" cy="92" r="35" fill="#128979"/><circle cx="163" cy="92" r="28" fill="#e1fbf3"/><path d="m150 92 9 9 17-19" stroke="#078576" stroke-width="6"/>
 <path d="M28 40v14m-7-7h14m171-22v16m-8-8h16"/></g></svg></section>
 <section class="panel">
-<div class="bar"><label for="input">Enter identifiers</label><button id="sample">Try sample data</button></div>
+<div class="bar"><label for="input">Enter identifiers</label><button type="button" id="sample">Try sample data</button></div>
 <div class="editor"><pre aria-hidden="true" id="lines">1
 2
 3</pre><textarea id="input" wrap="off" spellcheck="false" autocapitalize="characters" aria-describedby="hint" placeholder="L17110MH1973PLC019786&#10;AAA-1234&#10;U72200TZ2008PTC014173"></textarea></div>
 <div class="bar meta"><span id="hint">One CIN or LLPIN per line</span><span id="count">0 identifiers</span></div>
-<div class="bar actions"><span>🔒︎ &nbsp; Processed on this device</span><button id="clear">Clear</button><button class="primary" id="check">Check identifiers &nbsp; →</button></div>
+<div class="bar actions"><span>🔒︎ &nbsp; Processed on this device</span><button type="button" id="clear">Clear</button><button type="button" class="primary" id="check">Check identifiers &nbsp; →</button></div>
 <div role="alert" id="error"></div></section>
 <section id="results" tabindex="-1">
-<div class="bar"><h2>Results</h2><button id="csv" hidden>↓ Export CSV</button></div>
+<div class="bar"><h2>Results</h2><button type="button" id="csv" hidden>↓ Export CSV</button></div>
 <div id="filters"></div><div id="list"></div><div id="pager"></div>
 </section>
 <footer>Checks format and encoded details only. Confirm registration and current status with the <a href="https://www.mca.gov.in/">Ministry of Corporate Affairs</a>.</footer>
@@ -38,4 +42,4 @@
 <p>Read from left to right. L means listed, U means unlisted. Next come the industry code, state or jurisdiction, incorporation year, company type and registration number.</p>
 <h3>LLP · 8 characters</h3><code>AAA-1234</code><p>Three letters, a hyphen and four digits. State and year are not encoded. Company listing status does not apply.</p>
 <p>Unknown or provisional codes need review. Blank lines are skipped and duplicates keep their original line numbers.</p></dialog>
-<script src="checker.js"></script><script src="app.js"></script></html>
+<script src="checker.js"></script><script src="app.js"></script></body></html>

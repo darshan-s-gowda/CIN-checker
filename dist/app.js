@@ -12,7 +12,7 @@ function add(parent, tag, text) {
 }
 
 function refresh() {
-  const lines = input.value.split("\n");
+  const lines = input.value.split(/\r\n?|\n/);
   const count = lines.filter(line => line.trim()).length;
   $("count").textContent = count + (count === 1 ? " identifier" : " identifiers");
   $("lines").textContent = Array.from({length: input.value ? lines.length : 3}, (_,i)=>i+1).join("\n");
@@ -29,10 +29,12 @@ function render() {
     const card = add($("list"),"article","");
     const header = add(card,"div","");
     header.className = "bar";
-    add(header,"code",row.id);
+    const displayId = row.id.length > 64 ? row.id.slice(0, 64) + "…" : row.id;
+    add(header,"code",displayId);
     add(header,"b",row.status).className = row.status.split(" ").pop().toLowerCase();
-    add(card,"p","Line " + row.line + (row.duplicate ? " · Duplicate of line " + row.duplicate : ""));
-    for (const message of [...row.errors,...row.warnings]) add(card,"p",message);
+    add(card,"p","Line " + row.line + (row.duplicate ? " · Duplicate of line " + row.duplicate : "")).className = "row-meta";
+    for (const message of row.errors) add(card,"p",message).className = "msg-error";
+    for (const message of row.warnings) add(card,"p",message).className = "msg-warning";
     const details = add(card,"dl","");
     for (const [key,label] of Object.entries(fields)) {
       const group = add(details,"div","");
@@ -44,9 +46,9 @@ function render() {
   pager.replaceChildren();
   const pages = Math.ceil(visible.length/size);
   if (pages > 1) {
-    if (page) add(pager,"button","← Previous").onclick = () => changePage(page-1);
+    if (page) { const prev = add(pager,"button","← Previous"); prev.type = "button"; prev.onclick = () => changePage(page-1); }
     add(pager,"span","Page " + (page+1) + " of " + pages);
-    if (page+1 < pages) add(pager,"button","Next →").onclick = () => changePage(page+1);
+    if (page+1 < pages) { const next = add(pager,"button","Next →"); next.type = "button"; next.onclick = () => changePage(page+1); }
   }
 }
 
@@ -69,12 +71,14 @@ $("check").onclick = () => {
     const group = status === "All" ? rows : rows.filter(row => row.status === status);
     if (!group.length) continue;
     const button = add($("filters"),"button",status + " (" + group.length + ")");
+    button.type = "button";
     button.onclick = () => {
       for (const tab of $("filters").children) {
         tab.classList.toggle("active",tab === button);
         tab.setAttribute("aria-pressed",String(tab === button));
       }
       visible = group;
+      $("csv").textContent = "↓ Export CSV (" + visible.length + ")";
       changePage(0);
     };
   }
@@ -83,7 +87,7 @@ $("check").onclick = () => {
 
 function csvCell(value) {
   const text = String(value ?? "");
-  const safe = /^[=+@-]/.test(text) ? "'" + text : text;
+  const safe = /^[=+@\t\r-]/.test(text) ? "'" + text : text;
   return '"' + safe.replaceAll('"','""') + '"';
 }
 $("csv").onclick = () => {
@@ -104,4 +108,6 @@ $("sample").onclick = () => {
   refresh();
 };
 $("clear").onclick = () => { input.value = ""; refresh(); input.focus(); };
-$("help").onclick = () => document.querySelector("dialog").showModal();
+const dialog = document.querySelector("dialog");
+$("help").onclick = () => dialog.showModal();
+dialog.onclick = e => { if (e.target === dialog) dialog.close(); };

@@ -38,6 +38,10 @@ function validate(input, currentYear = new Date().getFullYear()) {
     if (!/^\d{4}$/.test(year)) errors.push("Year must have four digits at positions 9–12.");
     else if (+year > currentYear) errors.push("Year " + year + " is in the future.");
     else if (+year < 1000) errors.push("Expected a four-digit incorporation year without leading zeros.");
+    else if (+year < 1850) {
+      row.year = year;
+      warnings.push("Incorporation year " + year + " is before 1850; verify with MCA records.");
+    }
     else row.year = year;
     if (!/^[A-Z]{3}$/.test(type)) errors.push("Company type must have three letters at positions 13–15.");
     else {
@@ -45,7 +49,7 @@ function validate(input, currentYear = new Date().getFullYear()) {
       if (!row.type) warnings.push("Unknown company type " + type + " at positions 13–15. Check MCA records.");
     }
     if (!/^\d{6}$/.test(id.slice(15))) errors.push("Registration number must end in six digits (positions 16–21).");
-  } else if (id.length <= 12 && (id.includes("-") || /^[A-Z]{2,4}\d/.test(id) || id.length === 8)) {
+  } else if (id.length <= 12 && !/^[LU]\d{5}/.test(id) && (id.includes("-") || /^[A-Z]{2,4}\d/.test(id) || id.length === 8)) {
     row.entity = "LLP";
     row.type = "Limited liability partnership";
     row.listing = "Not applicable";
